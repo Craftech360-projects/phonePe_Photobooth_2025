@@ -125,7 +125,7 @@ const FaceCaptureScreen = () => {
             height: "590px",
             margin: "0 auto",
             border: "20px solid #FFCE00",
-            
+
             overflow: "hidden",
             backgroundColor: "#000",
           }}

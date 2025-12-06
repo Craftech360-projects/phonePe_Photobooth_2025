@@ -65,8 +65,8 @@ const OutputScreen = () => {
           {/* Output Image */}
           <div
             style={{
-              width: "668px",
-              height: "857px",
+              width: "800px",
+              height: "800px",
               border: "14px solid #FF6900",
               overflow: "hidden",
               backgroundColor: "#FFFFFF",
