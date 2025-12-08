@@ -1,13 +1,18 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAppContext } from "../context/AppContext";
 
 const GenderSelectionScreen = () => {
   const navigate = useNavigate();
   const { setGender } = useAppContext();
+  const [selectedGender, setSelectedGender] = useState(null);
 
   const handleGenderSelect = (genderValue) => {
+    setSelectedGender(genderValue);
     setGender(genderValue);
+  };
+
+  const handleContinue = () => {
     navigate("/character-selection");
   };
 
@@ -116,6 +121,41 @@ const GenderSelectionScreen = () => {
             </span>
           </div>
         </div>
+
+        {/* Continue Button - Shows after gender selection */}
+        {selectedGender && (
+          <button
+            onClick={handleContinue}
+            style={{
+              position: "absolute",
+              bottom: "-88%",
+              left: "50%",
+              transform: "translateX(-50%)",
+              width: "1070px",
+              height: "558px",
+              fontSize: "75px",
+              fontWeight: "600",
+              backgroundImage: "url(/images/continuebg.png)",
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              backgroundColor: "transparent",
+              color: "black",
+              border: "none",
+              cursor: "pointer",
+              fontFamily: "var(--font-family)",
+              textTransform: "uppercase",
+              letterSpacing: "1px",
+              transition: "all 0.3s ease",
+            }}
+            onMouseEnter={(e) => {
+              e.target.style.transform = "translateX(-50%) scale(1.05)";
+            }}
+            onMouseLeave={(e) => {
+              e.target.style.transform = "translateX(-50%) scale(1)";
+            }}
+          >
+          </button>
+        )}
       </div>
     </div>
   );

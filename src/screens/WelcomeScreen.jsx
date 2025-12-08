@@ -21,33 +21,32 @@ const WelcomeScreen = () => {
           onClick={handleStart}
           style={{
             position: "absolute",
-            top: "150px",
+            marginTop: "20%",
             left: "50%",
             transform: "translateX(-50%)",
-            padding: "18px 120px",
+            width: "1070px",
+            height: "558px",
             fontSize: "75px",
             fontWeight: "600",
-            backgroundColor: "white",
+            backgroundImage: "url(/images/startbg.png)",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundColor: "transparent",
             color: "black",
             border: "none",
-            borderRadius: "100px",
             cursor: "pointer",
             fontFamily: "var(--font-family)",
             textTransform: "uppercase",
             letterSpacing: "1px",
-            boxShadow: "0 4px 15px rgba(0, 0, 0, 0.3)",
             transition: "all 0.3s ease",
           }}
           onMouseEnter={(e) => {
             e.target.style.transform = "translateX(-50%) scale(1.05)";
-            e.target.style.boxShadow = "0 6px 20px rgba(0, 0, 0, 0.4)";
           }}
           onMouseLeave={(e) => {
             e.target.style.transform = "translateX(-50%) scale(1)";
-            e.target.style.boxShadow = "0 4px 15px rgba(0, 0, 0, 0.3)";
           }}
         >
-          START
         </button>
       </div>
     </div>

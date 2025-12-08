@@ -122,9 +122,10 @@ const FaceCaptureScreen = () => {
           style={{
             position: "relative",
             width: "708px",
-            height: "590px",
+            height: "916px",
             margin: "0 auto",
             border: "20px solid #FFCE00",
+            marginTop: "340px",
 
             overflow: "hidden",
             backgroundColor: "#000",
@@ -176,35 +177,34 @@ const FaceCaptureScreen = () => {
           )}
         </div>
 
-        <div style={{ marginTop: "40px" }}>
+        <div style={{ marginTop: "60px" }}>
           {!isCapturing && !isProcessing && (
             <button
               onClick={startCapture}
               style={{
-                padding: "18px 120px",
+                width: "690px",
+                height: "185px",
                 fontSize: "80px",
                 fontWeight: "600",
-                backgroundColor: "#FFFFFF",
+                backgroundImage: "url(/images/capturebg.png)",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                backgroundColor: "transparent",
                 color: "black",
                 border: "none",
-                borderRadius: "100px",
                 cursor: "pointer",
                 fontFamily: "var(--font-family)",
                 textTransform: "uppercase",
                 letterSpacing: "1px",
-                boxShadow: "0 4px 15px rgba(0, 0, 0, 0.3)",
                 transition: "all 0.3s ease",
               }}
               onMouseEnter={(e) => {
                 e.target.style.transform = "scale(1.05)";
-                e.target.style.boxShadow = "0 6px 20px rgba(0, 0, 0, 0.4)";
               }}
               onMouseLeave={(e) => {
                 e.target.style.transform = "scale(1)";
-                e.target.style.boxShadow = "0 4px 15px rgba(0, 0, 0, 0.3)";
               }}
             >
-              CAPTURE
             </button>
           )}
 

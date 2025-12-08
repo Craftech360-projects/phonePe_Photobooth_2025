@@ -1,45 +1,50 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import QRCode from "qrcode";
 import { useAppContext } from "../context/AppContext";
 
 const OutputScreen = () => {
   const navigate = useNavigate();
   const { outputImageUrl, resetState } = useAppContext();
-  const canvasRef = useRef(null);
-  const [qrCodeGenerated, setQrCodeGenerated] = useState(false);
 
   useEffect(() => {
     if (!outputImageUrl) {
       navigate("/");
       return;
     }
-
-    generateQRCode();
   }, [outputImageUrl, navigate]);
-
-  const generateQRCode = async () => {
-    if (canvasRef.current && outputImageUrl) {
-      try {
-        await QRCode.toCanvas(canvasRef.current, outputImageUrl, {
-          width: 200,
-          margin: 1,
-          scale: 10,
-          color: {
-            dark: "#000000",
-            light: "#ffffff",
-          },
-        });
-        setQrCodeGenerated(true);
-      } catch (error) {
-        console.error("Error generating QR code:", error);
-      }
-    }
-  };
 
   const handleStartOver = () => {
     resetState();
     navigate("/");
+  };
+
+  const handlePrint = () => {
+    // Create a new window with only the image
+    const printWindow = window.open("", "_blank");
+    printWindow.document.write(`
+      <html>
+        <head>
+          <title>Print Image</title>
+          <style>
+            body {
+              margin: 0;
+              padding: 0;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+            }
+            img {
+              max-width: 100%;
+              height: auto;
+            }
+          </style>
+        </head>
+        <body>
+          <img src="${outputImageUrl}" onload="window.print(); window.close();" />
+        </body>
+      </html>
+    `);
+    printWindow.document.close();
   };
 
   return (
@@ -56,108 +61,102 @@ const OutputScreen = () => {
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: "40px",
+            gap: "30px",
             width: "100%",
             height: "100%",
-            paddingTop: "40px",
+            paddingTop: "123px",
+            marginTop: "400px",
           }}
         >
-          {/* Output Image */}
+          {/* Print Button */}
+          <button
+            onClick={handlePrint}
+            style={{
+         width: "277px",
+    height: "103px",
+    position: "absolute",
+    marginTop:" 1120px",
+              fontSize: "80px",
+              fontWeight: "600",
+              backgroundImage: "url(/images/printbg.png)",
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              backgroundColor: "transparent",
+              color: "black",
+              border: "none",
+              cursor: "pointer",
+              fontFamily: "var(--font-family)",
+              textTransform: "uppercase",
+              letterSpacing: "1px",
+              transition: "all 0.3s ease",
+            }}
+            onMouseEnter={(e) => {
+              e.target.style.transform = "scale(1.05)";
+            }}
+            onMouseLeave={(e) => {
+              e.target.style.transform = "scale(1)";
+            }}
+          >
+          </button>
+
+          {/* Output Image with Background */}
           <div
             style={{
-              width: "800px",
-              height: "800px",
-              border: "14px solid #FF6900",
-              overflow: "hidden",
-              backgroundColor: "#FFFFFF",
+              width: "804px",
+              height: "1200px",
+              backgroundImage: "url(/images/output_bg.png)",
+              backgroundSize: "cover",
+              backgroundPosition: "center",
               flexShrink: 0,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
             }}
           >
             <img
               src={outputImageUrl}
               alt="Transformed"
               style={{
-                width: "100%",
-                height: "100%",
+                width: "690px",
+                height: "1101px",
                 display: "block",
                 objectFit: "cover",
+                borderRadius:"113px"
               }}
             />
           </div>
 
-          {/* QR Code and Controls Row */}
-          <div
+          {/* Restart Button - Centered */}
+          <button
+            onClick={handleStartOver}
             style={{
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "40px",
-              width: "100%",
-              marginTop: "20px",
+              width: "588px",
+              height: "159px",
+              fontSize: "80px",
+              fontWeight: "600",
+              backgroundImage: "url(/images/restartbg.png)",
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              backgroundColor: "transparent",
+              color: "black",
+              border: "none",
+              cursor: "pointer",
+              fontFamily: "var(--font-family)",
+              textTransform: "uppercase",
+              letterSpacing: "1px",
+              transition: "all 0.3s ease",
+              marginTop: "43px",
+              marginBottom: "80px",
+            }}
+
+            onMouseEnter={(e) => {
+              e.target.style.transform = "scale(1.05)";
+            }}
+            onMouseLeave={(e) => {
+              e.target.style.transform = "scale(1)";
             }}
           >
-            <div
-              style={{
-                backgroundColor: "white",
-                padding: "4px",
-                // borderRadius: "15px",
-                flexShrink: 0,
-              }}
-            >
-              <canvas
-                ref={canvasRef}
-                style={{ display: "block", width: "180px", height: "180px" }}
-              ></canvas>
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-start",
-                gap: "20px",
-              }}
-            >
-              <p
-                style={{
-                  fontFamily: "var(--font-family)",
-                  fontSize: "44px",
-                  fontWeight: "500",
-                  color: "white",
-                  textAlign: "left",
-
-                  margin: 0,
-                  maxWidth: "400px",
-                  lineHeight: "1.2",
-                }}
-              >
-                Scan the QR CODE to download image
-              </p>
-
-              <button
-                onClick={handleStartOver}
-                style={{
-                  padding: "15px 60px",
-                  fontSize: "42px",
-                  fontWeight: "600",
-                  backgroundColor: "#FFFFFF",
-                  color: "black",
-                  border: "none",
-                  borderRadius: "100px",
-                  cursor: "pointer",
-                  fontFamily: "var(--font-family)",
-                  textTransform: "uppercase",
-                  boxShadow: "0 4px 15px rgba(0, 0, 0, 0.3)",
-                  transition: "all 0.3s ease",
-                }}
-                onMouseEnter={(e) => (e.target.style.transform = "scale(1.05)")}
-                onMouseLeave={(e) => (e.target.style.transform = "scale(1)")}
-              >
-                RESTART
-              </button>
-            </div>
-          </div>
+          </button>
         </div>
       </div>
     </div>

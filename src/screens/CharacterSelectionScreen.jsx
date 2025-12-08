@@ -7,6 +7,8 @@ const CharacterSelectionScreen = () => {
   const { gender, setSelectedCharacter, setCharacterImageUrl } =
     useAppContext();
   const [characters, setCharacters] = useState([]);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [selectedCharacter, setSelectedCharacterLocal] = useState(null);
 
   // Hardcoded URLs as requested
   const BASE_URL =
@@ -27,7 +29,7 @@ const CharacterSelectionScreen = () => {
 
     for (let i = 1; i <= 5; i++) {
       const num = i.toString().padStart(2, "0");
-      const filename = `${genderPath}_${num}.png`;
+      const filename = `${genderPath}${num}.png`;
 
       // Local path for UI display
       const localPath = `/images/${filename}`;
@@ -46,10 +48,22 @@ const CharacterSelectionScreen = () => {
     setCharacters(chars);
   };
 
-  const handleCharacterSelect = (character) => {
+  const handlePrevious = () => {
+    setCurrentIndex((prev) => (prev === 0 ? characters.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setCurrentIndex((prev) => (prev === characters.length - 1 ? 0 : prev + 1));
+  };
+
+  const handleCharacterSelect = () => {
+    const character = characters[currentIndex];
+    setSelectedCharacterLocal(character);
     setSelectedCharacter(character);
-    // Save the remote Supabase URL for processing
     setCharacterImageUrl(character.remoteUrl);
+  };
+
+  const handleContinue = () => {
     navigate("/face-capture");
   };
 
@@ -70,58 +84,153 @@ const CharacterSelectionScreen = () => {
             color: "white",
             marginBottom: "40px",
             textTransform: "uppercase",
+            textAlign: "center",
           }}
         >
           SELECT YOUR STYLE
         </h2>
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(2, 1fr)",
-            justifyItems: "center",
-            gap: "30px",
-            maxWidth: "1100px", // Enough for 2 * 480 + gap
-            margin: "0 auto",
-          }}
-        >
-          {characters.map((character, index) => (
-            <div
-              key={character.id}
-              onClick={() => handleCharacterSelect(character)}
+        {characters.length > 0 && (
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "40px",
+              marginTop: "60px",
+            }}
+          >
+            {/* Left Arrow Button */}
+            <button
+              onClick={handlePrevious}
               style={{
+                backgroundColor: "transparent",
+                border: "none",
+                width: "80px",
+                height: "80px",
                 cursor: "pointer",
-                transition: "transform 0.2s ease",
-
-                // If it's the last item and we have an odd number (5), span 2 columns to center it
-                gridColumn:
-                  index === characters.length - 1 && characters.length % 2 !== 0
-                    ? "1 / -1"
-                    : "auto",
-                width: "480px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                transition: "all 0.3s ease",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "scale(1.02)"; // Reduced scale slightly for large images
-                e.currentTarget.style.borderColor = "var(--color-primary)";
+                e.target.style.transform = "scale(1.1)";
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "scale(1)";
-                e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";
+                e.target.style.transform = "scale(1)";
               }}
             >
               <img
-                src={character.displayUrl}
-                alt={character.name}
+                src="/images/back.png"
+                alt="Previous"
                 style={{
-                  width: "480px",
-                  height: "300px",
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "contain",
+                }}
+              />
+            </button>
+
+            {/* Character Image */}
+            <div
+              onClick={handleCharacterSelect}
+              style={{
+                cursor: "pointer",
+                transition: "transform 0.2s ease",
+                border: selectedCharacter?.id === characters[currentIndex]?.id
+                  ? "4px solid #4CAF50"
+                  : "4px solid transparent",
+                borderRadius: "8px",
+                padding: "8px",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.transform = "scale(1.05)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.transform = "scale(1)";
+              }}
+            >
+              <img
+                src={characters[currentIndex].displayUrl}
+                alt={characters[currentIndex].name}
+                style={{
+                  width: "600px",
+                  height: "700px",
                   objectFit: "contain",
                   display: "block",
                 }}
               />
             </div>
-          ))}
-        </div>
+
+            {/* Right Arrow Button */}
+            <button
+              onClick={handleNext}
+              style={{
+                backgroundColor: "transparent",
+                border: "none",
+                width: "80px",
+                height: "80px",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                transition: "all 0.3s ease",
+              }}
+              onMouseEnter={(e) => {
+                e.target.style.transform = "scale(1.1)";
+              }}
+              onMouseLeave={(e) => {
+                e.target.style.transform = "scale(1)";
+              }}
+            >
+              <img
+                src="/images/front.png"
+                alt="Next"
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "contain",
+                }}
+              />
+            </button>
+          </div>
+        )}
+
+        {/* Continue Button - Shows after character selection */}
+        {selectedCharacter && (
+          <button
+            onClick={handleContinue}
+            style={{
+              position: "absolute",
+              bottom: "-48%",
+              left: "50%",
+              transform: "translateX(-50%)",
+              width: "799px",
+              height: "380px",
+              fontSize: "75px",
+              fontWeight: "600",
+              backgroundImage: "url(/images/continuebg.png)",
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              backgroundColor: "transparent",
+              color: "black",
+              border: "none",
+              cursor: "pointer",
+              fontFamily: "var(--font-family)",
+              textTransform: "uppercase",
+              letterSpacing: "1px",
+              transition: "all 0.3s ease",
+            }}
+            onMouseEnter={(e) => {
+              e.target.style.transform = "translateX(-50%) scale(1.05)";
+            }}
+            onMouseLeave={(e) => {
+              e.target.style.transform = "translateX(-50%) scale(1)";
+            }}
+          >
+          </button>
+        )}
       </div>
     </div>
   );
